@@ -1,0 +1,74 @@
+[gd_scene load_steps=7 format=3 uid="uid://bektuvv6y1ov4"]
+
+[ext_resource type="Script" uid="uid://chh1efoudo0r2" path="res://Game/game.gd" id="1_bk3v5"]
+[ext_resource type="Texture2D" uid="uid://dddw4aet56c4n" path="res://assets/earth.jpg" id="2_7raqb"]
+[ext_resource type="PackedScene" uid="uid://brxvg4ddaki8x" path="res://SpaceShip/space_ship.tscn" id="3_7raqb"]
+[ext_resource type="AudioStream" uid="uid://dlmhbkqpa0duu" path="res://assets/explode.wav" id="3_fwxkx"]
+[ext_resource type="AudioStream" uid="uid://bpsrb4f2hi4xa" path="res://assets/bgm_action_5.mp3" id="4_jcm6v"]
+[ext_resource type="AudioStream" uid="uid://cnytf03jurqkp" path="res://assets/explosion.mp3" id="4_qmv3x"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_bk3v5")
+
+[node name="BGAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_jcm6v")
+volume_db = -10.0
+autoplay = true
+
+[node name="ExpodeAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_fwxkx")
+volume_db = -10.0
+
+[node name="EnemyExplosion" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_qmv3x")
+volume_db = -10.0
+
+[node name="GameBg" type="Sprite2D" parent="."]
+position = Vector2(1157, 1217)
+scale = Vector2(1.32, 1.32)
+texture = ExtResource("2_7raqb")
+
+[node name="SpaceShip" parent="." instance=ExtResource("3_7raqb")]
+z_index = 5
+position = Vector2(1199, 1174)
+
+[node name="SpawnEnemyTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="SpawnAsteroidTimer" type="Timer" parent="."]
+wait_time = 4.0
+autostart = true
+
+[node name="Labels" type="Node" parent="."]
+
+[node name="GameOver" type="Label" parent="Labels"]
+visible = false
+offset_top = 628.0
+offset_right = 2304.0
+offset_bottom = 711.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 60
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="Labels"]
+offset_left = 22.0
+offset_top = 32.0
+offset_right = 101.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 40
+text = "Score: 0"
+
+[node name="Health" type="Label" parent="Labels"]
+offset_left = 22.0
+offset_top = 92.0
+offset_right = 218.0
+offset_bottom = 147.0
+theme_override_font_sizes/font_size = 40
+text = "Health: 10"
+
+[connection signal="_health_update" from="SpaceShip" to="." method="_on_space_ship_health_update"]
+[connection signal="_is_alive" from="SpaceShip" to="." method="_on_space_ship_is_alive"]
+[connection signal="timeout" from="SpawnEnemyTimer" to="." method="_on_spawn_enemy_timeout"]
+[connection signal="timeout" from="SpawnAsteroidTimer" to="." method="_on_spawn_asteroid_timer_timeout"]
