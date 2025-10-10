@@ -52,21 +52,39 @@ theme_override_font_sizes/font_size = 60
 text = "Game Over"
 horizontal_alignment = 1
 
+[node name="NewBestScore" type="Label" parent="Labels"]
+visible = false
+offset_top = 715.0
+offset_right = 2304.0
+offset_bottom = 798.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 60
+text = "New Best Score: 0"
+horizontal_alignment = 1
+
 [node name="Score" type="Label" parent="Labels"]
 offset_left = 22.0
-offset_top = 32.0
-offset_right = 101.0
-offset_bottom = 55.0
+offset_top = 20.0
+offset_right = 173.0
+offset_bottom = 75.0
 theme_override_font_sizes/font_size = 40
 text = "Score: 0"
 
 [node name="Health" type="Label" parent="Labels"]
 offset_left = 22.0
-offset_top = 92.0
+offset_top = 70.0
 offset_right = 218.0
-offset_bottom = 147.0
+offset_bottom = 125.0
 theme_override_font_sizes/font_size = 40
 text = "Health: 10"
+
+[node name="BestScore" type="Label" parent="Labels"]
+offset_left = 22.0
+offset_top = 120.0
+offset_right = 268.0
+offset_bottom = 175.0
+theme_override_font_sizes/font_size = 40
+text = "Best Score: 0"
 
 [connection signal="_health_update" from="SpaceShip" to="." method="_on_space_ship_health_update"]
 [connection signal="_is_alive" from="SpaceShip" to="." method="_on_space_ship_is_alive"]

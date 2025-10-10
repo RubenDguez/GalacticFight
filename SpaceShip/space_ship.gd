@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 		
 	if Input.is_action_pressed("move_right") and position.x < (get_viewport_rect().end.x - MARGIN):
 		position.x += SPEED * delta
-
+		
 	if Input.is_action_just_pressed("shoot") and misile_count() < max_misiles:
 		var left_misile: Misile = MISILE.instantiate()
 		var right_misile: Misile = MISILE.instantiate()
@@ -49,18 +49,18 @@ func _on_area_entered(area: Area2D) -> void:
 		power_up_audio.play()
 		if health > MAX_HEALTH:
 			health = MAX_HEALTH
-
+			
 	if area is Rocket:
 		health -= ROCKET_DAMAGE
-
+		
 	if area is Enemy:
 		health -= ENEMY_DAMAGE
-
+		
 	if area is Asteroid:
 		health -= ASTEROID_POWER
-
+		
 	if health <= 0:
 		health = 0
 		_is_alive.emit(false)
-
+		
 	_health_update.emit(health)

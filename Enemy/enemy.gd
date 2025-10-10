@@ -9,6 +9,8 @@ signal enemy_hit_target
 const ROCKET = preload("res://Rocket/rocket.tscn")
 const SPEED = 70
 
+var pos = 0
+
 func remove():
 	set_process(false)
 	queue_free()
@@ -33,4 +35,3 @@ func _on_area_entered(area: Area2D) -> void:
 
 	if area is SpaceShip:
 		enemy_hit_target.emit()
-		

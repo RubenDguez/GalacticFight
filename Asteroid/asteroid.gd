@@ -4,7 +4,7 @@ class_name Asteroid extends Area2D
 @onready var GAME = $".."
 
 var rotation_speed: float = 0.5
-var rotation_direction: float = 0.0
+var rotation_direction: int = 0
 var health: int = 10
 
 const SPEED: float = 20
@@ -21,7 +21,7 @@ func remove():
 	queue_free()
 
 func _ready() -> void:
-	rotation_direction = float(randi_range(0, 1))
+	rotation_direction = randi_range(0, 1)
 	if rotation_direction == 0:
 		rotation_direction = -1
 
