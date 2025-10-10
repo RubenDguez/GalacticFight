@@ -58,7 +58,9 @@ func game_over():
 			child is Asteroid or \
 			child is PowerUp:
 				remove_child(child)
+				
 	game_over_label.visible = true
+	
 	if (score > best_score):
 		new_best_score_label.text = "New Best Score: " + str(score)
 		new_best_score_label.visible = true
