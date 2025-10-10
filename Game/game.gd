@@ -31,16 +31,18 @@ var MAX_ENEMIES: int = 4
 var score: int = 0
 var best_score: int = 0
 
-func read_best_score(path: String) -> String:
-	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
-	var content: String = file.get_as_text()
-	file.close()
-	return content
-	
-func write_best_score(path: String) -> void:
-	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
-	file.store_string(str(score))
-	file.close()
+var SCORE_DATA: ScoreData = ScoreData.new()
+
+#func read_best_score(path: String) -> String:
+	#var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+	#var content: String = file.get_as_text()
+	#file.close()
+	#return content
+	#
+#func write_best_score(path: String) -> void:
+	#var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+	#file.store_string(str(score))
+	#file.close()
 
 func update_stats():
 	score_label.text = "Score: " + str(score)
@@ -64,7 +66,7 @@ func game_over():
 	if (score > best_score):
 		new_best_score_label.text = "New Best Score: " + str(score)
 		new_best_score_label.visible = true
-		write_best_score(BEST_SCORE_FILE_PATH)
+		SCORE_DATA.write_best_score(score)
 
 func calc_position(curr_positions: Array[int]) -> int:
 	var pos_x: int = int(randf_range(1, 23)) * 100
@@ -121,7 +123,7 @@ func update_health(health: int = space_ship.health):
 	health_label.text = "Health: " + str(health)
 
 func _ready() -> void:
-	best_score = int(read_best_score(BEST_SCORE_FILE_PATH))
+	best_score = int(SCORE_DATA.read_best_score())
 	game_over_label.text = "Game Over"
 	best_score_label.text = "Best Score: " + str(best_score)
 	update_score()
