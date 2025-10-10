@@ -25,24 +25,11 @@ class_name Game extends Node2D
 
 const MARGIN: float = 50.0
 const MAX_ASTEROIDS: int = 3
-const BEST_SCORE_FILE_PATH: String = "res://Data/bestscore.txt"
-
 var MAX_ENEMIES: int = 4
 var score: int = 0
 var best_score: int = 0
 
 var SCORE_DATA: ScoreData = ScoreData.new()
-
-#func read_best_score(path: String) -> String:
-	#var file: FileAccess = FileAccess.open(path, FileAccess.READ)
-	#var content: String = file.get_as_text()
-	#file.close()
-	#return content
-	#
-#func write_best_score(path: String) -> void:
-	#var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
-	#file.store_string(str(score))
-	#file.close()
 
 func update_stats():
 	score_label.text = "Score: " + str(score)
